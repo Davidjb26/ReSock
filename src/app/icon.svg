@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title>ReStock</title>
+  <rect width="64" height="64" rx="16" fill="#26362e"/>
+  <path d="M18 17h15.5c8.2 0 13.5 4.3 13.5 11.1 0 5.1-3 8.7-8.1 10.2L49 48H38.8l-9.1-9.7H27V48h-9V17Zm9 7.4v6.8h5.7c3.6 0 5.3-1.2 5.3-3.5s-1.7-3.3-5.3-3.3H27Z" fill="#f6f2ea"/>
+  <path d="M43.8 12.5c4.8 1.1 8.3 4.2 9.7 8.8-4.8.3-8.8-1.1-11.3-4.2a10.8 10.8 0 0 1 1.6-4.6Z" fill="#bc6543"/>
+  <path d="M43.2 17.1c-2.7 3-3.8 6.1-3.4 9.5" fill="none" stroke="#bc6543" stroke-linecap="round" stroke-width="2.4"/>
+</svg>

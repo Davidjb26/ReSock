@@ -1,0 +1,109 @@
+/// ReStock · Marketplace circular B2B + donaciones comunitarias
+/// Prisma schema — PostgreSQL / Supabase
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  COMPANY
+  INDIVIDUAL
+}
+
+enum ListingType {
+  B2B_SALE
+  DONATION
+}
+
+enum ListingStatus {
+  ACTIVE
+  RESERVED
+  COMPLETED
+}
+
+enum TransactionStatus {
+  PENDING
+  CONFIRMED
+  PICKED_UP
+  CANCELLED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  authUserId   String?  @unique
+  passwordHash String?
+  role         Role     @default(INDIVIDUAL)
+  companyName String?
+  taxId       String?
+  location    String   @default("Distrito Nacional")
+  avatar      String?
+  phone       String?
+  bio         String?
+  createdAt   DateTime @default(now())
+
+  listings   Listing[]
+  purchases  Transaction[] @relation("BuyerTransactions")
+  sales      Transaction[] @relation("SellerTransactions")
+}
+
+model Listing {
+  id            String        @id @default(cuid())
+  title         String
+  description   String
+  beneficiary   String?
+  category      String
+  type          ListingType
+  price         Float         @default(0)
+  originalPrice Float?
+  quantity      Int
+  initialQuantity Int
+  unit          String
+  minOrder      Int           @default(1)
+  maxPerPerson  Int?
+  pickupAddress String
+  pickupWindow  String
+  location      String
+  expiresAt     DateTime?
+  imageUrl      String
+  weightKg      Float         @default(1)
+  status        ListingStatus @default(ACTIVE)
+  sellerId      String
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  seller       User          @relation(fields: [sellerId], references: [id], onDelete: Cascade)
+  transactions Transaction[]
+
+  @@index([type, status])
+  @@index([category])
+  @@index([sellerId])
+}
+
+model Transaction {
+  id          String            @id @default(cuid())
+  listingId   String
+  buyerId     String
+  sellerId    String
+  quantity    Int
+  totalAmount Float             @default(0)
+  pickupCode  String            @unique
+  status      TransactionStatus @default(PENDING)
+  note        String?
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  listing Listing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  buyer   User    @relation("BuyerTransactions", fields: [buyerId], references: [id], onDelete: Cascade)
+  seller  User    @relation("SellerTransactions", fields: [sellerId], references: [id], onDelete: Cascade)
+
+  @@index([buyerId])
+  @@index([sellerId])
+  @@index([status])
+}
